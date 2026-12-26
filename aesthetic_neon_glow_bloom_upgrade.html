@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEW YEAR 2027 // Synthwave Retro Arcade Countdown</title>
+  <meta name="description" content="GitHub Pages-ready New Year 2027 countdown hub with glowing synthwave aesthetics, Global World Time, Firework Defender 2027 arcade game, 1,000-point cash prize claim pass, and HAPPY NEW YEAR INDIA!! finale." />
+  <meta name="theme-color" content="#0e0929" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NEW YEAR 2027 // Synthwave Retro Arcade Countdown" />
+  <meta property="og:description" content="Track New Year 2027 worldwide, play Firework Defender 2027 for a 1,000-point cash prize pass, and experience the HAPPY NEW YEAR INDIA!! finale." />
+  <link rel="icon" href="./favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;800;900&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -271,6 +277,21 @@
       padding: 1px;
       opacity: 0.7;
     }
+
+    /* Glowing corner rivets framing the clean, button-free timer */
+    .corner-rivet {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle at 35% 35%, #ffffff, var(--cyan) 58%, rgba(157, 78, 221, 0.7));
+      box-shadow: 0 0 12px var(--cyan), 0 0 24px rgba(34, 243, 255, 0.35);
+    }
+    .corner-rivet.tl { top: 14px; left: 14px; }
+    .corner-rivet.tr { top: 14px; right: 14px; }
+    .corner-rivet.bl { bottom: 14px; left: 14px; }
+    .corner-rivet.br { bottom: 14px; right: 14px; }
 
     .hero-eyebrow {
       text-align: center;
@@ -716,6 +737,10 @@
 
     <!-- Clean, button-free countdown hero -->
     <section class="hero-countdown" aria-label="Countdown to New Year 2027">
+      <span class="corner-rivet tl" aria-hidden="true"></span>
+      <span class="corner-rivet tr" aria-hidden="true"></span>
+      <span class="corner-rivet bl" aria-hidden="true"></span>
+      <span class="corner-rivet br" aria-hidden="true"></span>
       <div class="hero-eyebrow">COUNTDOWN TO JANUARY 1, 2027 • 00:00:00 LOCAL TIME</div>
       <div class="countdown-grid">
         <div class="time-slot days">
@@ -882,6 +907,9 @@
         <button id="embedFormBtn" class="btn" type="button">EMBED FORM HERE</button>
       </div>
       <iframe id="prizeIframe" class="form-embed" title="Cash Prize Entry Form"></iframe>
+      <p id="formFallbackNote" class="brand-sub" style="display:none;color:var(--gold);">
+        If the embedded form is blocked by your browser or Google frame rules, use <strong>OPEN GOOGLE FORM ↗</strong> above with your copied claim code.
+      </p>
     </div>
   </div>
 
@@ -1228,10 +1256,38 @@
       });
       $('embedFormBtn').addEventListener('click', () => {
         const open = !prizeIframe.classList.contains('open');
-        if (open && !prizeIframe.src) prizeIframe.src = PRIZE_FORM_URL;
+        const fallbackNote = $('formFallbackNote');
+        if (open) {
+          if (!prizeIframe.src) {
+            prizeIframe.src = PRIZE_FORM_URL;
+          }
+          if (fallbackNote) fallbackNote.style.display = 'block';
+        } else if (fallbackNote) {
+          fallbackNote.style.display = 'none';
+        }
         prizeIframe.classList.toggle('open', open);
         prizePanel.classList.toggle('expanded', open);
         $('embedFormBtn').textContent = open ? 'HIDE FORM' : 'EMBED FORM HERE';
+      });
+      prizeIframe.addEventListener('error', () => {
+        const fallbackNote = $('formFallbackNote');
+        if (fallbackNote) fallbackNote.style.display = 'block';
+      });
+
+      // Click-to-launch fireworks anywhere on the background sky (outside cards/modals)
+      document.addEventListener('pointerdown', (e) => {
+        if (finaleScreen.classList.contains('active')) return;
+        if (e.target.closest('button, a, input, select, .card, .hero-countdown, .modal-panel, .topbar')) return;
+        const cx = e.clientX;
+        const cy = e.clientY;
+        const palette = ['#22f3ff', '#ff2e93', '#ffd447', '#ff9933', '#38e54d'];
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < 22; i++) {
+          const a = (Math.PI * 2 * i) / 22 + Math.random() * 0.15;
+          const sp = 36 + Math.random() * 88;
+          skyBursts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 2.1, maxLife: 2.1, col });
+        }
+        playTone(520 + Math.random() * 240, 0.08, 'sine', 0.025);
       });
 
       const bindPad = (id, key) => {
