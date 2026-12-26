@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEW YEAR 2027 // Synthwave Retro Arcade Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;800;900&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #060414;
+      --bg-1: #0e0929;
+      --bg-2: #191042;
+      --surface: rgba(13, 10, 36, 0.78);
+      --surface-elev: rgba(20, 15, 52, 0.88);
+      --border: rgba(124, 140, 255, 0.24);
+      --cyan: #22f3ff;
+      --amber: #ffaa2b;
+      --gold: #ffd447;
+      --coral: #ff4d6d;
+      --magenta: #ff2e93;
+      --violet: #9d4edd;
+      --saffron: #ff9933;
+      --emerald: #138808;
+      --text: #f3f5ff;
+      --muted: #a6b0dc;
+      --font-pixel: 'Press Start 2P', monospace;
+      --font-display: 'Orbitron', sans-serif;
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse 85% 55% at 50% -8%, rgba(157, 78, 221, 0.28), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 85% 18%, rgba(34, 243, 255, 0.14), transparent 60%),
+        linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 45%, var(--bg-0) 100%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    /* Smart TV / D-pad / keyboard high-contrast focus rings */
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px rgba(34, 243, 255, 0.35), 0 0 24px rgba(255, 212, 71, 0.45);
+    }
+
+    /* Ambient aurora glow layer behind the synthwave scene */
+    .aurora-bloom {
+      position: fixed;
+      inset: -12% -10%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(34, 243, 255, 0.16), transparent 36%),
+        radial-gradient(circle at 78% 22%, rgba(255, 46, 147, 0.16), transparent 38%),
+        radial-gradient(circle at 52% 62%, rgba(157, 78, 221, 0.18), transparent 46%);
+      filter: blur(36px);
+      animation: auroraBreathe 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraBreathe {
+      0% { opacity: 0.65; transform: scale(0.98) translateY(0px); }
+      50% { opacity: 0.95; transform: scale(1.03) translateY(-10px); }
+      100% { opacity: 0.75; transform: scale(1.01) translateY(8px); }
+    }
+
+    @keyframes rimPulse {
+      0%, 100% {
+        box-shadow:
+          0 24px 70px rgba(0, 0, 0, 0.55),
+          0 0 38px rgba(34, 243, 255, 0.18),
+          0 0 76px rgba(157, 78, 221, 0.16),
+          inset 0 0 34px rgba(34, 243, 255, 0.08);
+      }
+      50% {
+        box-shadow:
+          0 26px 76px rgba(0, 0, 0, 0.62),
+          0 0 54px rgba(34, 243, 255, 0.3),
+          0 0 105px rgba(255, 46, 147, 0.22),
+          inset 0 0 42px rgba(34, 243, 255, 0.14);
+      }
+    }
+
+    @keyframes digitBloom {
+      0%, 100% {
+        text-shadow:
+          0 0 10px color-mix(in srgb, var(--slot-color) 65%, transparent),
+          0 0 28px color-mix(in srgb, var(--slot-color) 42%, transparent),
+          0 0 54px color-mix(in srgb, var(--slot-color) 20%, transparent);
+      }
+      50% {
+        text-shadow:
+          0 0 14px color-mix(in srgb, var(--slot-color) 85%, transparent),
+          0 0 38px color-mix(in srgb, var(--slot-color) 58%, transparent),
+          0 0 72px color-mix(in srgb, var(--slot-color) 30%, transparent);
+      }
+    }
+
+    @keyframes cardRimBreath {
+      0%, 100% { border-color: rgba(124, 140, 255, 0.24); }
+      50% { border-color: rgba(34, 243, 255, 0.44); }
+    }
+
+    body.crt-on::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(4, 3, 14, 0.18) 3px,
+        rgba(4, 3, 14, 0.18) 4px
+      );
+    }
+
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Perspective Synthwave Horizon */
+    .horizon-grid {
+      position: fixed;
+      left: -15%;
+      right: -15%;
+      bottom: -18vh;
+      height: 42vh;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.34;
+      transform: perspective(520px) rotateX(62deg);
+      background-image:
+        linear-gradient(to right, rgba(34, 243, 255, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 46, 147, 0.32) 1px, transparent 1px);
+      background-size: 64px 42px;
+      animation: gridDrift 22s linear infinite;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 85%);
+    }
+    @keyframes gridDrift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 0 42px, 0 42px; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: clamp(0.85rem, 2vw, 1.8rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.1rem, 2.2vw, 1.85rem);
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1rem, 2.2vw, 1.55rem);
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, var(--cyan), #c77dff, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 0 10px rgba(34, 243, 255, 0.28))
+        drop-shadow(0 0 24px rgba(255, 46, 147, 0.18));
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 243, 255, 0.35);
+      background: rgba(16, 12, 44, 0.85);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(34, 243, 255, 0.25);
+    }
+    .btn.accent {
+      border-color: rgba(255, 46, 147, 0.65);
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.24), rgba(157, 78, 221, 0.24));
+      color: #ffd6ea;
+    }
+    .btn.gold {
+      border-color: rgba(255, 212, 71, 0.75);
+      background: linear-gradient(135deg, rgba(255, 212, 71, 0.22), rgba(255, 170, 43, 0.16));
+      color: var(--gold);
+    }
+
+    /* Clean, button-free Hero Countdown */
+    .hero-countdown {
+      position: relative;
+      border-radius: 26px;
+      padding: clamp(1.35rem, 3.2vw, 2.75rem) clamp(1rem, 2.8vw, 2.4rem);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(34, 243, 255, 0.15), transparent 62%),
+        radial-gradient(circle at 18% 100%, rgba(255, 46, 147, 0.09), transparent 55%),
+        var(--surface-elev);
+      border: 1px solid rgba(34, 243, 255, 0.46);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.55),
+        0 0 42px rgba(157, 78, 221, 0.18),
+        inset 0 0 32px rgba(34, 243, 255, 0.06);
+      backdrop-filter: blur(16px);
+      animation: rimPulse 9s ease-in-out infinite;
+    }
+
+    .hero-countdown::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 27px;
+      pointer-events: none;
+      background: linear-gradient(120deg, rgba(34, 243, 255, 0.24), transparent 35%, rgba(255, 46, 147, 0.2), transparent 72%, rgba(255, 212, 71, 0.22));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 1px;
+      opacity: 0.7;
+    }
+
+    .hero-eyebrow {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: clamp(0.72rem, 1.2vw, 0.9rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: clamp(1rem, 2vw, 1.6rem);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.6rem, 1.8vw, 1.45rem);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .time-slot {
+      position: relative;
+      border-radius: 18px;
+      padding: clamp(0.9rem, 2.2vw, 1.75rem) 0.5rem;
+      text-align: center;
+      background: rgba(5, 3, 18, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .time-slot::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--slot-color, var(--cyan));
+      box-shadow: 0 0 18px var(--slot-color, var(--cyan));
+    }
+    .time-slot.days { --slot-color: var(--cyan); }
+    .time-slot.hours { --slot-color: var(--amber); }
+    .time-slot.mins { --slot-color: var(--gold); }
+    .time-slot.secs { --slot-color: var(--coral); }
+
+    .time-num {
+      font-family: var(--font-pixel);
+      font-size: clamp(1.35rem, 4.5vw, 3.85rem);
+      line-height: 1.15;
+      color: var(--slot-color);
+      text-shadow: 0 0 24px color-mix(in srgb, var(--slot-color) 62%, transparent);
+      font-variant-numeric: tabular-nums;
+      animation: digitBloom 6.5s ease-in-out infinite;
+    }
+    .time-label {
+      margin-top: 0.65rem;
+      font-family: var(--font-display);
+      font-size: clamp(0.68rem, 1.1vw, 0.88rem);
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    .year-progress {
+      max-width: 1120px;
+      margin: clamp(1.25rem, 2.5vw, 2rem) auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .year-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .year-progress-meta strong { color: var(--gold); }
+
+    .progress-rail {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(5, 3, 18, 0.92);
+      border: 1px solid rgba(34, 243, 255, 0.35);
+      overflow: visible;
+    }
+    .progress-bar {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--gold));
+      box-shadow:
+        0 0 20px rgba(34, 243, 255, 0.52),
+        0 0 42px rgba(255, 212, 71, 0.24);
+      transition: width 1.2s ease-in-out;
+    }
+    .progress-rocket {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      font-size: 1.15rem;
+      filter: drop-shadow(0 0 10px var(--gold));
+    }
+
+    /* Main Hub Layout */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: clamp(1rem, 2vw, 1.65rem);
+      align-items: start;
+    }
+
+    .card {
+      border-radius: 22px;
+      padding: clamp(1rem, 2vw, 1.5rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      min-width: 0;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(34, 243, 255, 0.03);
+      animation: cardRimBreath 11s ease-in-out infinite;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+    }
+    .card.game-card .card-title { color: #ff8bc4; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .input, .select {
+      padding: 0.6rem 0.8rem;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(6, 4, 20, 0.85);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+    .input { flex: 1 1 200px; }
+
+    .zones-scroll {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.6rem;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+    .zone-item {
+      padding: 0.72rem 0.85rem;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .zone-item.celebrating {
+      border-color: rgba(34, 255, 136, 0.55);
+      background: rgba(34, 255, 136, 0.08);
+    }
+    .zone-city { font-weight: 700; font-size: 0.92rem; }
+    .zone-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    .zone-countdown {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Arcade Section */
+    .hud-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+    .hud-cell {
+      padding: 0.55rem 0.65rem;
+      border-radius: 11px;
+      background: rgba(5, 3, 18, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .hud-cell span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+    .hud-cell strong { font-family: var(--font-mono); font-size: 0.95rem; color: var(--gold); }
+
+    .prize-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .prize-meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .prize-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(5, 3, 18, 0.9);
+      overflow: hidden;
+    }
+    .prize-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--magenta), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    .arena-wrap {
+      position: relative;
+      height: 290px;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 46, 147, 0.45);
+      background: #050313;
+    }
+    #gameCanvas { width: 100%; height: 100%; display: block; }
+
+    .arena-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: 1rem;
+      text-align: center;
+      background: rgba(6, 4, 20, 0.82);
+      backdrop-filter: blur(4px);
+    }
+    .arena-overlay.hidden { display: none; }
+
+    .controls-pad {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .pad-group { display: flex; gap: 0.5rem; }
+
+    /* Finale Screen */
+    .finale-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 153, 51, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(19, 136, 8, 0.2), transparent 55%),
+        rgba(6, 4, 20, 0.96);
+      backdrop-filter: blur(12px);
+    }
+    .finale-screen.active { display: flex; }
+    #finaleCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+    .finale-content {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .finale-heading {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.85rem, 6vw, 4.1rem);
+      line-height: 1.12;
+      background: linear-gradient(90deg, var(--saffron) 0%, #ffffff 50%, #38e54d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 0 22px rgba(255, 153, 51, 0.52))
+        drop-shadow(0 0 46px rgba(56, 229, 77, 0.24));
+    }
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.85rem;
+      text-align: left;
+    }
+    .achievement-card {
+      padding: 1rem;
+      border-radius: 16px;
+      background: rgba(14, 10, 40, 0.86);
+      border: 1px solid rgba(255, 212, 71, 0.3);
+      line-height: 1.5;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: milestoneGlide 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .finale-screen.active .achievement-card:nth-child(1) { animation-delay: 0.25s; }
+    .finale-screen.active .achievement-card:nth-child(2) { animation-delay: 0.65s; }
+    .finale-screen.active .achievement-card:nth-child(3) { animation-delay: 1.05s; }
+    .finale-screen.active .achievement-card:nth-child(4) { animation-delay: 1.45s; }
+    .finale-screen.active .achievement-card:nth-child(5) { animation-delay: 1.85s; }
+    @keyframes milestoneGlide {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .achievement-card strong {
+      display: block;
+      font-family: var(--font-mono);
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+      font-size: 0.82rem;
+    }
+
+    /* Prize Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(4, 2, 14, 0.82);
+      backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 22px;
+      padding: 1.5rem;
+      background: #100b2e;
+      border: 1px solid rgba(255, 212, 71, 0.65);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 36px rgba(255, 212, 71, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .modal-panel.expanded { max-width: 840px; }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      background: rgba(5, 3, 18, 0.92);
+      border: 1px dashed var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--cyan);
+    }
+    .form-embed {
+      width: 100%;
+      height: 410px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: none;
+    }
+    .form-embed.open { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-bloom,
+      .horizon-grid,
+      .hero-countdown,
+      .time-num,
+      .card,
+      .achievement-card {
+        animation: none !important;
+      }
+      .achievement-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .progress-bar,
+      .prize-fill {
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+      .hud-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body class="crt-on">
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div class="aurora-bloom" aria-hidden="true"></div>
+  <div class="horizon-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">NEW YEAR 2027</div>
+        <div class="brand-sub">SYNTHWAVE RETRO ARCADE • WORLD TIME • FINALE HUB</div>
+      </div>
+      <div class="toolbar">
+        <button id="soundToggle" class="btn" type="button" aria-pressed="true">🔊 SFX ON</button>
+        <button id="crtToggle" class="btn" type="button" aria-pressed="true">📺 CRT ON</button>
+        <button id="viewClaimPassBtn" class="btn gold" type="button" style="display:none;">🏆 VIEW CLAIM PASS</button>
+        <button id="previewFinaleBtn" class="btn accent" type="button">★ PREVIEW FINALE</button>
+      </div>
+    </header>
+
+    <!-- Clean, button-free countdown hero -->
+    <section class="hero-countdown" aria-label="Countdown to New Year 2027">
+      <div class="hero-eyebrow">COUNTDOWN TO JANUARY 1, 2027 • 00:00:00 LOCAL TIME</div>
+      <div class="countdown-grid">
+        <div class="time-slot days">
+          <div id="daysVal" class="time-num">00</div>
+          <div class="time-label">DAYS</div>
+        </div>
+        <div class="time-slot hours">
+          <div id="hoursVal" class="time-num">00</div>
+          <div class="time-label">HOURS</div>
+        </div>
+        <div class="time-slot mins">
+          <div id="minsVal" class="time-num">00</div>
+          <div class="time-label">MINUTES</div>
+        </div>
+        <div class="time-slot secs">
+          <div id="secsVal" class="time-num">00</div>
+          <div class="time-label">SECONDS</div>
+        </div>
+      </div>
+
+      <div class="year-progress">
+        <div class="year-progress-meta">
+          <span>YEAR 2026 COMPLETION</span>
+          <strong id="yearPctVal">0.0%</strong>
+        </div>
+        <div class="progress-rail">
+          <div id="yearBar" class="progress-bar">
+            <span class="progress-rocket" aria-hidden="true">🚀</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="hub-grid">
+      <!-- Global World Time Hub -->
+      <section class="card" aria-label="Global World Time Hub">
+        <div class="card-head">
+          <h2 class="card-title">GLOBAL WORLD TIME HUB</h2>
+          <span id="zonesBadge" class="brand-sub">0 CITIES</span>
+        </div>
+        <div class="controls-row">
+          <input id="citySearch" class="input" type="search" placeholder="Search city, country, or region..." aria-label="Search city or country" />
+          <select id="regionSelect" class="select" aria-label="Filter by region">
+            <option value="ALL">All Regions</option>
+            <option value="Asia">Asia</option>
+            <option value="Oceania">Oceania</option>
+            <option value="Europe">Europe</option>
+            <option value="Americas">Americas</option>
+            <option value="Africa">Africa</option>
+          </select>
+        </div>
+        <div id="zonesList" class="zones-scroll" role="list"></div>
+      </section>
+
+      <!-- Firework Defender 2027 -->
+      <section class="card game-card" aria-label="Firework Defender 2027 Arcade Game">
+        <div class="card-head">
+          <h2 class="card-title">FIREWORK DEFENDER 2027</h2>
+          <span class="brand-sub">1,000 PTS = CASH PRIZE</span>
+        </div>
+
+        <div class="hud-strip">
+          <div class="hud-cell"><span>SCORE</span><strong id="scoreHud">0</strong></div>
+          <div class="hud-cell"><span>BEST</span><strong id="bestHud">0</strong></div>
+          <div class="hud-cell"><span>COMBO</span><strong id="comboHud">x1</strong></div>
+          <div class="hud-cell"><span>LIVES</span><strong id="livesHud">♥♥♥</strong></div>
+        </div>
+
+        <div class="prize-meter">
+          <div class="prize-meter-top">
+            <span>PRIZE UNLOCK PROGRESS</span>
+            <span id="prizePctHud">0%</span>
+          </div>
+          <div class="prize-track">
+            <div id="prizeBar" class="prize-fill"></div>
+          </div>
+        </div>
+
+        <div class="arena-wrap">
+          <canvas id="gameCanvas" aria-label="Firework Defender 2027 game canvas"></canvas>
+          <div id="arenaOverlay" class="arena-overlay">
+            <div id="arenaTitle" style="font-family:var(--font-display);font-weight:900;font-size:1.2rem;color:var(--gold);">
+              READY FOR LAUNCH
+            </div>
+            <p id="arenaDesc" style="font-size:0.88rem;color:var(--muted);max-width:340px;">
+              Blast incoming 2026 targets and catch gold orbs. Reach <strong>1,000 points</strong> to unlock your cash prize entry code.
+            </p>
+            <button id="startGameBtn" class="btn gold" type="button">START MISSION</button>
+          </div>
+        </div>
+
+        <div class="controls-pad">
+          <div class="pad-group">
+            <button id="moveLeftBtn" class="btn" type="button" aria-label="Move Left">◀ LEFT</button>
+            <button id="moveRightBtn" class="btn" type="button" aria-label="Move Right">RIGHT ▶</button>
+          </div>
+          <button id="fireBtn" class="btn accent" type="button" aria-label="Fire">🔥 FIRE</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Post-Countdown / Preview Finale -->
+  <div id="finaleScreen" class="finale-screen" role="dialog" aria-modal="true" aria-label="Happy New Year India 2027">
+    <canvas id="finaleCanvas" aria-hidden="true"></canvas>
+    <div class="finale-content">
+      <div class="hero-eyebrow" style="margin-bottom:0;">★ MIDNIGHT CELEBRATION • 2027 ★</div>
+      <h2 class="finale-heading">HAPPY NEW YEAR INDIA!!</h2>
+      <p style="color:var(--muted);font-size:1rem;">
+        Under glowing stars and tricolor fireworks, celebrating India's 2026 space &amp; science milestones.
+      </p>
+      <div class="achievements-grid">
+        <div class="achievement-card">
+          <strong>Vikram-I Orbital Milestone</strong>
+          Skyroot Aerospace advanced private orbital launch capabilities from Indian soil in 2026.
+        </div>
+        <div class="achievement-card">
+          <strong>EOS-05 (GSLV-F17)</strong>
+          ISRO expanded geosynchronous Earth-observation imaging for weather and disaster response.
+        </div>
+        <div class="achievement-card">
+          <strong>NavIC NVS-03 Continuity</strong>
+          Strengthened indigenous positioning, navigation, and timing services across the region.
+        </div>
+        <div class="achievement-card">
+          <strong>Gaganyaan Propulsion</strong>
+          Completed key semi-cryogenic, LOX-Methane, and crew-module separation milestones.
+        </div>
+        <div class="achievement-card">
+          <strong>Chandrayaan-3 Recognition</strong>
+          Honored globally with AIAA's 2026 Goddard Astronautics Award.
+        </div>
+      </div>
+      <div>
+        <button id="exitFinaleBtn" class="btn gold" type="button">RETURN TO COUNTDOWN HUB</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1,000-Point Cash Prize Modal -->
+  <div id="prizeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="1000 Point Cash Prize Claim">
+    <div id="prizePanel" class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-family:var(--font-display);color:var(--gold);font-size:1.1rem;">🏆 1,000+ POINTS UNLOCKED!</h3>
+        <button id="closePrizeBtn" class="btn" type="button">✕</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        Copy your verification code and submit it in the official Google Form to enter the cash prize draw.
+      </p>
+      <div class="code-row">
+        <span id="claimCodeVal">NY27-IND-0000</span>
+        <button id="copyCodeBtn" class="btn gold" type="button">COPY</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+        <a
+          class="btn gold"
+          style="text-decoration:none;display:inline-flex;align-items:center;"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSciGKmYYgP4hPdqKPfSgxkkN-pw4srjxjIpgPmyI79vZnHkFA/viewform?usp=publish-editor"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OPEN GOOGLE FORM ↗
+        </a>
+        <button id="embedFormBtn" class="btn" type="button">EMBED FORM HERE</button>
+      </div>
+      <iframe id="prizeIframe" class="form-embed" title="Cash Prize Entry Form"></iframe>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const PRIZE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSciGKmYYgP4hPdqKPfSgxkkN-pw4srjxjIpgPmyI79vZnHkFA/viewform?usp=publish-editor';
+      const TARGET_2027_MS = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+      const YEAR_2026_START_MS = new Date(2026, 0, 1, 0, 0, 0, 0).getTime();
+
+      const safeStorage = {
+        get(k, fb = null) {
+          try { const v = window.localStorage.getItem(k); return v === null ? fb : v; } catch (_) { return fb; }
+        },
+        set(k, v) {
+          try { window.localStorage.setItem(k, String(v)); } catch (_) {}
+        }
+      };
+
+      // Audio guard
+      let audioCtx = null;
+      let sfxOn = true;
+      function playTone(freq, dur = 0.08, type = 'triangle', vol = 0.035) {
+        if (!sfxOn) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.value = vol;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      const $ = (id) => document.getElementById(id);
+
+      // Cities
+      const CITIES = [
+        { city: 'Auckland', cc: 'NZ', region: 'Oceania', tz: 'Pacific/Auckland' },
+        { city: 'Sydney', cc: 'AU', region: 'Oceania', tz: 'Australia/Sydney' },
+        { city: 'Tokyo', cc: 'JP', region: 'Asia', tz: 'Asia/Tokyo' },
+        { city: 'Seoul', cc: 'KR', region: 'Asia', tz: 'Asia/Seoul' },
+        { city: 'Singapore', cc: 'SG', region: 'Asia', tz: 'Asia/Singapore' },
+        { city: 'Mumbai', cc: 'IN', region: 'Asia', tz: 'Asia/Kolkata' },
+        { city: 'Dubai', cc: 'AE', region: 'Asia', tz: 'Asia/Dubai' },
+        { city: 'Cairo', cc: 'EG', region: 'Africa', tz: 'Africa/Cairo' },
+        { city: 'Lagos', cc: 'NG', region: 'Africa', tz: 'Africa/Lagos' },
+        { city: 'Paris', cc: 'FR', region: 'Europe', tz: 'Europe/Paris' },
+        { city: 'Berlin', cc: 'DE', region: 'Europe', tz: 'Europe/Berlin' },
+        { city: 'London', cc: 'GB', region: 'Europe', tz: 'Europe/London' },
+        { city: 'São Paulo', cc: 'BR', region: 'Americas', tz: 'America/Sao_Paulo' },
+        { city: 'New York', cc: 'US', region: 'Americas', tz: 'America/New_York' },
+        { city: 'Toronto', cc: 'CA', region: 'Americas', tz: 'America/Toronto' },
+        { city: 'Los Angeles', cc: 'US', region: 'Americas', tz: 'America/Los_Angeles' }
+      ];
+
+      function citySnapshot(tz) {
+        try {
+          const now = new Date();
+          const fmt = new Intl.DateTimeFormat('en-CA', {
+            timeZone: tz,
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+            hour12: false
+          });
+          const p = Object.fromEntries(fmt.formatToParts(now).map((x) => [x.type, x.value]));
+          const localTime = `${p.hour}:${p.minute}`;
+          const localUtc = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), Number(p.hour), Number(p.minute), Number(p.second));
+          const diff = Date.UTC(2027, 0, 1, 0, 0, 0) - localUtc;
+          if (Number(p.year) >= 2027 || diff <= 0) return { localTime, eta: '2027! 🎉', done: true };
+          const h = Math.floor(diff / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          return { localTime, eta: `${h}h ${m}m`, done: false };
+        } catch (_) {
+          return { localTime: '--:--', eta: 'UTC', done: false };
+        }
+      }
+
+      const citySearch = $('citySearch');
+      const regionSelect = $('regionSelect');
+      const zonesList = $('zonesList');
+      const zonesBadge = $('zonesBadge');
+
+      function renderCities() {
+        const q = (citySearch?.value || '').trim().toLowerCase();
+        const reg = regionSelect?.value || 'ALL';
+        const list = CITIES.filter((c) => {
+          const okReg = reg === 'ALL' || c.region === reg;
+          const okQ = !q || c.city.toLowerCase().includes(q) || c.cc.toLowerCase().includes(q) || c.region.toLowerCase().includes(q);
+          return okReg && okQ;
+        });
+        zonesBadge.textContent = `${list.length} CITIES`;
+        zonesList.innerHTML = list.map((c) => {
+          const s = citySnapshot(c.tz);
+          return `<div class="zone-item ${s.done ? 'celebrating' : ''}" role="listitem">
+            <div>
+              <div class="zone-city">${c.city}, ${c.cc}</div>
+              <div class="zone-meta">${c.region} • ${s.localTime}</div>
+            </div>
+            <div class="zone-countdown">${s.eta}</div>
+          </div>`;
+        }).join('') || `<div class="zone-item"><div class="zone-city">No matching city</div></div>`;
+      }
+
+      // Countdown
+      let finaleOpened = false;
+      function updateCountdown() {
+        const now = Date.now();
+        const pct = Math.min(100, Math.max(0, ((now - YEAR_2026_START_MS) / Math.max(1, TARGET_2027_MS - YEAR_2026_START_MS)) * 100));
+        $('yearPctVal').textContent = `${pct.toFixed(1)}%`;
+        $('yearBar').style.width = `${Math.max(2, pct).toFixed(2)}%`;
+
+        const diff = TARGET_2027_MS - now;
+        if (diff <= 0) {
+          $('daysVal').textContent = $('hoursVal').textContent = $('minsVal').textContent = $('secsVal').textContent = '00';
+          if (!finaleOpened) { finaleOpened = true; openFinale(); }
+          return;
+        }
+        $('daysVal').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        $('hoursVal').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        $('minsVal').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        $('secsVal').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+
+      // Finale canvas
+      const finaleScreen = $('finaleScreen');
+      const finaleCanvas = $('finaleCanvas');
+      const fCtx = finaleCanvas.getContext('2d');
+      const fStars = Array.from({ length: 110 }, () => ({ x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 1.8, p: Math.random() * 6.28 }));
+      const fSparks = [];
+      let finaleRaf = null;
+      let lastFinaleTs = 0;
+
+      function resizeFinale() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        finaleCanvas.width = Math.max(1, window.innerWidth) * dpr;
+        finaleCanvas.height = Math.max(1, window.innerHeight) * dpr;
+        fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnFinaleBurst() {
+        const cols = ['#ff9933', '#ffffff', '#38e54d', '#ffd447', '#22f3ff'];
+        const cx = Math.random() * window.innerWidth;
+        const cy = Math.random() * window.innerHeight * 0.62;
+        const c = cols[Math.floor(Math.random() * cols.length)];
+        for (let i = 0; i < 24; i++) {
+          const a = (Math.PI * 2 * i) / 24;
+          const sp = 0.65 + Math.random() * 1.35;
+          fSparks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c });
+        }
+      }
+
+      function loopFinale(ts) {
+        const dt = Math.min(0.05, lastFinaleTs ? (ts - lastFinaleTs) / 1000 : 0.016);
+        lastFinaleTs = ts;
+        const w = window.innerWidth, h = window.innerHeight;
+        fCtx.fillStyle = 'rgba(6, 4, 20, 0.14)';
+        fCtx.fillRect(0, 0, w, h);
+        for (const s of fStars) {
+          s.p += dt * 0.9;
+          fCtx.globalAlpha = 0.32 + 0.58 * Math.abs(Math.sin(s.p));
+          fCtx.fillStyle = '#fff';
+          fCtx.fillRect(s.x * w, s.y * h, s.r, s.r);
+        }
+        if (Math.random() < dt * 0.75) spawnFinaleBurst();
+        for (let i = fSparks.length - 1; i >= 0; i--) {
+          const p = fSparks[i];
+          const prevX = p.x, prevY = p.y;
+          p.x += p.vx * dt * 26;
+          p.y += p.vy * dt * 26;
+          p.vy += 0.016 * dt * 32;
+          p.life -= dt * 0.36;
+          if (p.life <= 0) { fSparks.splice(i, 1); continue; }
+          fCtx.globalAlpha = p.life * 0.48;
+          fCtx.strokeStyle = p.c;
+          fCtx.lineWidth = 2.2;
+          fCtx.beginPath();
+          fCtx.moveTo(prevX, prevY);
+          fCtx.lineTo(p.x, p.y);
+          fCtx.stroke();
+          fCtx.globalAlpha = p.life;
+          fCtx.fillStyle = p.c;
+          fCtx.fillRect(p.x - 1, p.y - 1, 4.2, 4.2);
+        }
+        fCtx.globalAlpha = 1;
+        finaleRaf = requestAnimationFrame(loopFinale);
+      }
+
+      function openFinale() {
+        resizeFinale();
+        finaleScreen.classList.add('active');
+        document.title = 'HAPPY NEW YEAR INDIA!! • 2027';
+        playTone(660, 0.16, 'triangle', 0.05);
+        if (!finaleRaf) finaleRaf = requestAnimationFrame(loopFinale);
+      }
+      function closeFinale() {
+        finaleScreen.classList.remove('active');
+        document.title = 'NEW YEAR 2027 // Synthwave Retro Arcade Countdown';
+        if (finaleRaf) { cancelAnimationFrame(finaleRaf); finaleRaf = null; }
+      }
+
+      // Prize modal
+      const prizeModal = $('prizeModal');
+      const prizePanel = $('prizePanel');
+      const claimCodeVal = $('claimCodeVal');
+      const viewClaimPassBtn = $('viewClaimPassBtn');
+      const prizeIframe = $('prizeIframe');
+      let prizeAwarded = false;
+
+      function getClaimCode() {
+        const saved = safeStorage.get('ny2027_claim_code');
+        if (saved) return saved;
+        const code = `NY27-IND-${Math.floor(1000 + Math.random() * 9000)}`;
+        safeStorage.set('ny2027_claim_code', code);
+        return code;
+      }
+
+      function openPrizeModal() {
+        claimCodeVal.textContent = getClaimCode();
+        viewClaimPassBtn.style.display = 'inline-flex';
+        prizeModal.classList.add('open');
+      }
+
+      // Background sky canvas
+      const skyCanvas = $('skyCanvas');
+      const skyCtx = skyCanvas.getContext('2d');
+      const stars = Array.from({ length: 95 }, () => ({ x: Math.random(), y: Math.random(), s: 0.8 + Math.random() * 1.9 }));
+      const skyBursts = [];
+      let shootingStar = null;
+
+      function resizeSky() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        skyCanvas.width = Math.max(1, window.innerWidth) * dpr;
+        skyCanvas.height = Math.max(1, window.innerHeight) * dpr;
+        skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // Arcade game
+      const gameCanvas = $('gameCanvas');
+      const gCtx = gameCanvas.getContext('2d');
+      const arenaOverlay = $('arenaOverlay');
+      let gW = 480, gH = 290;
+      let running = false, score = 0, bestScore = Number(safeStorage.get('ny2027_best_score', 0)) || 0;
+      let combo = 1, lives = 3, spawnTimer = 0, lastShot = 0, lastHit = 0, shake = 0;
+      const player = { x: 240, y: 256, speed: 320 };
+      let lasers = [], targets = [], orbs = [], fx = [];
+      const input = { left: false, right: false, fire: false };
+
+      function resizeGame() {
+        const rect = gameCanvas.getBoundingClientRect();
+        gW = Math.max(240, Math.floor(rect.width));
+        gH = Math.max(180, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        gameCanvas.width = gW * dpr;
+        gameCanvas.height = gH * dpr;
+        gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        player.y = gH - 28;
+        player.x = Math.min(Math.max(24, player.x), gW - 24);
+      }
+
+      function syncHud() {
+        $('scoreHud').textContent = String(score);
+        $('bestHud').textContent = String(bestScore);
+        $('comboHud').textContent = `x${combo}`;
+        $('livesHud').textContent = '♥'.repeat(Math.max(0, lives)) || '0';
+        const pct = Math.min(100, Math.round((score / 1000) * 100));
+        $('prizePctHud').textContent = `${pct}%`;
+        $('prizeBar').style.width = `${pct}%`;
+      }
+
+      function startGame() {
+        resizeGame();
+        score = 0; combo = 1; lives = 3; prizeAwarded = false;
+        lasers = []; targets = []; orbs = []; fx = [];
+        player.x = gW / 2;
+        running = true;
+        arenaOverlay.classList.add('hidden');
+        syncHud();
+        playTone(540, 0.1, 'square', 0.035);
+      }
+
+      function shoot() {
+        const now = performance.now();
+        if (now - lastShot < 175) return;
+        lastShot = now;
+        lasers.push({ x: player.x, y: player.y - 16, vy: -460 });
+        playTone(860, 0.05, 'square', 0.022);
+      }
+
+      function burstFx(x, y, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+          const sp = 35 + Math.random() * 90;
+          fx.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.95, maxLife: 0.95, color });
+        }
+      }
+
+      function checkPrizeUnlock() {
+        if (score >= 1000 && !prizeAwarded) {
+          prizeAwarded = true;
+          running = false;
+          openPrizeModal();
+        }
+      }
+
+      // Bindings
+      $('previewFinaleBtn').addEventListener('click', openFinale);
+      $('exitFinaleBtn').addEventListener('click', closeFinale);
+      $('soundToggle').addEventListener('click', (e) => {
+        sfxOn = !sfxOn;
+        e.currentTarget.setAttribute('aria-pressed', String(sfxOn));
+        e.currentTarget.textContent = sfxOn ? '🔊 SFX ON' : '🔇 SFX OFF';
+      });
+      $('crtToggle').addEventListener('click', (e) => {
+        const on = document.body.classList.toggle('crt-on');
+        e.currentTarget.setAttribute('aria-pressed', String(on));
+        e.currentTarget.textContent = on ? '📺 CRT ON' : '📺 CRT OFF';
+      });
+      citySearch.addEventListener('input', renderCities);
+      regionSelect.addEventListener('change', renderCities);
+      $('startGameBtn').addEventListener('click', startGame);
+      viewClaimPassBtn.addEventListener('click', openPrizeModal);
+      $('closePrizeBtn').addEventListener('click', () => prizeModal.classList.remove('open'));
+      $('copyCodeBtn').addEventListener('click', () => {
+        const text = claimCodeVal.textContent;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {}
+        $('copyCodeBtn').textContent = 'COPIED';
+        setTimeout(() => { $('copyCodeBtn').textContent = 'COPY'; }, 1200);
+      });
+      $('embedFormBtn').addEventListener('click', () => {
+        const open = !prizeIframe.classList.contains('open');
+        if (open && !prizeIframe.src) prizeIframe.src = PRIZE_FORM_URL;
+        prizeIframe.classList.toggle('open', open);
+        prizePanel.classList.toggle('expanded', open);
+        $('embedFormBtn').textContent = open ? 'HIDE FORM' : 'EMBED FORM HERE';
+      });
+
+      const bindPad = (id, key) => {
+        const el = $(id);
+        el.addEventListener('pointerdown', (e) => { e.preventDefault(); input[key] = true; });
+        const stop = () => { input[key] = false; };
+        el.addEventListener('pointerup', stop);
+        el.addEventListener('pointerleave', stop);
+        el.addEventListener('pointercancel', stop);
+      };
+      bindPad('moveLeftBtn', 'left');
+      bindPad('moveRightBtn', 'right');
+      bindPad('fireBtn', 'fire');
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') input.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') input.right = true;
+        if (e.key === ' ') { input.fire = true; if (running) e.preventDefault(); }
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') input.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') input.right = false;
+        if (e.key === ' ') input.fire = false;
+      });
+
+      window.addEventListener('resize', () => {
+        resizeSky();
+        resizeGame();
+        if (finaleScreen.classList.contains('active')) resizeFinale();
+      });
+
+      // Unified loop
+      let lastTs = performance.now();
+      function frame(ts) {
+        const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+        lastTs = ts;
+
+        // Sky canvas
+        const sw = window.innerWidth, sh = window.innerHeight;
+        skyCtx.clearRect(0, 0, sw, sh);
+        skyCtx.fillStyle = 'rgba(243, 245, 255, 0.72)';
+        for (const s of stars) {
+          s.y += dt * 0.004 * s.s;
+          if (s.y > 1) s.y = 0;
+          skyCtx.fillRect(s.x * sw, s.y * sh, s.s, s.s);
+        }
+
+        if (!shootingStar && Math.random() < dt * 0.12) {
+          shootingStar = { x: Math.random() * sw * 0.7, y: Math.random() * sh * 0.25, vx: 175, vy: 75, life: 1.35 };
+        }
+        if (shootingStar) {
+          shootingStar.x += shootingStar.vx * dt;
+          shootingStar.y += shootingStar.vy * dt;
+          shootingStar.life -= dt * 0.75;
+          skyCtx.strokeStyle = `rgba(34, 243, 255, ${Math.max(0, shootingStar.life)})`;
+          skyCtx.lineWidth = 2;
+          skyCtx.beginPath();
+          skyCtx.moveTo(shootingStar.x, shootingStar.y);
+          skyCtx.lineTo(shootingStar.x - 42, shootingStar.y - 18);
+          skyCtx.stroke();
+          if (shootingStar.life <= 0) shootingStar = null;
+        }
+
+        if (Math.random() < dt * 0.2) {
+          const cx = Math.random() * sw, cy = Math.random() * sh * 0.45;
+          const col = ['#22f3ff', '#ff2e93', '#ffd447', '#9d4edd'][Math.floor(Math.random() * 4)];
+          for (let i = 0; i < 16; i++) {
+            const a = (Math.PI * 2 * i) / 16;
+            const sp = 18 + Math.random() * 38;
+            skyBursts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 2.2, maxLife: 2.2, col });
+          }
+        }
+        for (let i = skyBursts.length - 1; i >= 0; i--) {
+          const b = skyBursts[i];
+          const prevX = b.x, prevY = b.y;
+          b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 16 * dt; b.life -= dt * 0.45;
+          if (b.life <= 0) { skyBursts.splice(i, 1); continue; }
+          const alpha = Math.max(0, b.life / (b.maxLife || 2.2));
+          skyCtx.globalAlpha = alpha * 0.45;
+          skyCtx.strokeStyle = b.col;
+          skyCtx.lineWidth = 1.8;
+          skyCtx.beginPath();
+          skyCtx.moveTo(prevX, prevY);
+          skyCtx.lineTo(b.x, b.y);
+          skyCtx.stroke();
+          skyCtx.globalAlpha = alpha;
+          skyCtx.fillStyle = b.col;
+          skyCtx.fillRect(b.x, b.y, 2.8, 2.8);
+        }
+        skyCtx.globalAlpha = 1;
+
+        // Game canvas
+        gCtx.save();
+        if (shake > 0) {
+          shake = Math.max(0, shake - dt * 12);
+          gCtx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+        }
+        gCtx.fillStyle = 'rgba(5, 3, 19, 0.45)';
+        gCtx.fillRect(0, 0, gW, gH);
+
+        if (running) {
+          if (input.left) player.x -= player.speed * dt;
+          if (input.right) player.x += player.speed * dt;
+          player.x = Math.max(24, Math.min(gW - 24, player.x));
+          if (input.fire) shoot();
+          if (ts - lastHit > 2500 && combo > 1) { combo = 1; syncHud(); }
+
+          spawnTimer += dt;
+          if (spawnTimer >= 0.85) {
+            spawnTimer = 0;
+            if (Math.random() < 0.25) {
+              orbs.push({ x: 24 + Math.random() * (gW - 48), y: -12, vy: 100 + Math.random() * 45 });
+            } else {
+              targets.push({ x: 32 + Math.random() * (gW - 64), y: -18, w: 48, h: 20, vy: 70 + Math.random() * 50 });
+            }
+          }
+
+          for (let i = lasers.length - 1; i >= 0; i--) {
+            const l = lasers[i];
+            l.y += l.vy * dt;
+            gCtx.fillStyle = '#22f3ff';
+            gCtx.fillRect(l.x - 2, l.y - 9, 4, 12);
+            if (l.y < -16) lasers.splice(i, 1);
+          }
+
+          for (let i = targets.length - 1; i >= 0; i--) {
+            const t = targets[i];
+            t.y += t.vy * dt;
+            gCtx.fillStyle = '#ff2e93';
+            gCtx.fillRect(t.x - t.w / 2, t.y - t.h / 2, t.w, t.h);
+            gCtx.fillStyle = '#fff';
+            gCtx.font = 'bold 10px "Press Start 2P", monospace';
+            gCtx.textAlign = 'center';
+            gCtx.fillText('2026', t.x, t.y + 4);
+
+            let hit = false;
+            for (let j = lasers.length - 1; j >= 0; j--) {
+              const l = lasers[j];
+              if (Math.abs(l.x - t.x) < t.w / 2 + 4 && Math.abs(l.y - t.y) < t.h / 2 + 7) {
+                lasers.splice(j, 1); hit = true; break;
+              }
+            }
+            if (hit) {
+              targets.splice(i, 1);
+              combo = Math.min(5, combo + 1);
+              lastHit = ts;
+              score += 100 * combo;
+              if (score > bestScore) { bestScore = score; safeStorage.set('ny2027_best_score', bestScore); }
+              burstFx(t.x, t.y, '#ffd447', 12);
+              playTone(340 + combo * 85, 0.08, 'triangle', 0.035);
+              syncHud();
+              checkPrizeUnlock();
+              continue;
+            }
+            if (t.y > gH + 14) {
+              targets.splice(i, 1);
+              lives--; combo = 1; shake = 9;
+              playTone(150, 0.14, 'sawtooth', 0.035);
+              syncHud();
+              if (lives <= 0) {
+                running = false;
+                $('arenaTitle').textContent = 'MISSION ENDED';
+                $('arenaDesc').textContent = `Final score: ${score}. Launch again to chase 1,000 points!`;
+                $('startGameBtn').textContent = 'RETRY MISSION';
+                arenaOverlay.classList.remove('hidden');
+              }
+            }
+          }
+
+          for (let i = orbs.length - 1; i >= 0; i--) {
+            const o = orbs[i];
+            o.y += o.vy * dt;
+            gCtx.fillStyle = '#ffd447';
+            gCtx.beginPath();
+            gCtx.arc(o.x, o.y, 7, 0, Math.PI * 2);
+            gCtx.fill();
+            if (Math.hypot(o.x - player.x, o.y - player.y) < 24) {
+              orbs.splice(i, 1);
+              score += 50;
+              if (score > bestScore) { bestScore = score; safeStorage.set('ny2027_best_score', bestScore); }
+              burstFx(o.x, o.y, '#22f3ff', 9);
+              playTone(740, 0.07, 'sine', 0.035);
+              syncHud();
+              checkPrizeUnlock();
+            } else if (o.y > gH + 16) {
+              orbs.splice(i, 1);
+            }
+          }
+        }
+
+        gCtx.fillStyle = '#22f3ff';
+        gCtx.beginPath();
+        gCtx.moveTo(player.x, player.y - 16);
+        gCtx.lineTo(player.x - 16, player.y + 12);
+        gCtx.lineTo(player.x + 16, player.y + 12);
+        gCtx.closePath();
+        gCtx.fill();
+
+        for (let i = fx.length - 1; i >= 0; i--) {
+          const p = fx[i];
+          p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 0.65;
+          if (p.life <= 0) { fx.splice(i, 1); continue; }
+          gCtx.globalAlpha = Math.max(0, p.life / (p.maxLife || 0.95));
+          gCtx.fillStyle = p.col;
+          gCtx.fillRect(p.x, p.y, 4, 4);
+        }
+        gCtx.globalAlpha = 1;
+        gCtx.restore();
+
+        requestAnimationFrame(frame);
+      }
+
+      // Init
+      resizeSky();
+      resizeGame();
+      updateCountdown();
+      renderCities();
+      syncHud();
+      if (safeStorage.get('ny2027_claim_code')) viewClaimPassBtn.style.display = 'inline-flex';
+      setInterval(() => { updateCountdown(); renderCities(); }, 1000);
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
